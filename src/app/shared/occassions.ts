@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { OrderBannerComponent } from './orderbanner';
 
-const PATH = '/assets/images/occassions/';
+const PATH = 'assets/images/occassions/';
 
 const OCCASIONS = [
   { title: 'Birthdays', tagline: 'Make a wish', image: 'birthday_occassion.jpg', alt: 'Birthday cake', item: 'Birthday Chocolate gift' },
