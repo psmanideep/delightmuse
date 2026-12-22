@@ -1,0 +1,26 @@
+<header class="header">
+    <a routerLink="/" class="logo-link" aria-label="Home">
+        <img src="../../../assets/images/delightmuse-logo.svg" alt="Delightmuse" width="100%" height="120"
+            class="site-logo">
+    </a>
+    <button class="icon-btn menu-toggle" (click)="open.set(!open())" [attr.aria-expanded]="open()"
+        aria-label="Open menu">☰</button>
+    <nav class="nav" [class.open]="open()" (click)="open.set(false)">
+        <a (click)="navigateToSection('collections')" [class.active]="activeSection() === 'collections' || activeSection() === 'signature-box' || activeSection() === 'chocolate-bars'">
+            Collections
+        </a>
+
+        <a (click)="navigateToSection('occasions')" [class.active]="activeSection() === 'occasions'">
+            Shop by occasion
+        </a>
+
+        <a (click)="navigateToSection('personalize')" [class.active]="activeSection() === 'personalize'">
+            Personalize
+        </a>
+
+        <a routerLink="/contact" routerLinkActive="active">Contact</a>
+
+        <a routerLink="/our-story" routerLinkActive="active" >Our story</a>
+        <span #indicator class="indicator" aria-hidden="true"></span>
+    </nav>
+</header>

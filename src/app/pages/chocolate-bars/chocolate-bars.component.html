@@ -1,0 +1,71 @@
+<section class="section about">
+  <div class="section-head">
+    <h1>Chocolate Bars</h1>
+    <p>Choose a filled Munafa bar or a Classic bar, then make it yours.</p>
+  </div>
+  <div class="types">
+    @for (t of types; track t.name) {
+      <a class="type" routerLink="/chocolate-bars" fragment="customise" [class.on]="type() === t" (click)="setType(t)">
+        <img [src]="t.image" [alt]="t.name">
+        <b>{{ t.name }}</b><span>{{ t.about }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section id="customise" class="section">
+  <div class="builder">
+  <div>
+    <h2>1. Bar</h2>
+    <div class="grid">
+      @for (t of types; track t.name) {
+        <button type="button" [class.on]="type() === t" [attr.aria-pressed]="type() === t" (click)="setType(t)">{{ t.name }}</button>
+      }
+    </div>
+    <h2>2. Chocolate</h2>
+    <div class="grid">
+      @for (b of bases; track b.name) {
+        <button type="button" [class.on]="base() === b" [attr.aria-pressed]="base() === b" (click)="base.set(b)"><span class="swatch" [style.background]="b.color"></span>{{ b.name }}</button>
+      }
+    </div>
+    <h2>3. Filling or topping</h2>
+    <div class="grid">
+      @for (f of type().fillings; track f.name) {
+        <button type="button" [class.on]="filling() === f" [attr.aria-pressed]="filling() === f" (click)="filling.set(f)"><span class="swatch" [style.background]="f.color"></span>{{ f.name }}</button>
+      }
+    </div>
+    <h2>4. Shape</h2>
+    <div class="grid">
+      @for (s of shapes; track s.name) {
+        <button type="button" [class.on]="shape() === s" [attr.aria-pressed]="shape() === s" (click)="shape.set(s)">{{ s.name }}</button>
+      }
+    </div>
+    <h2>5. Quantity</h2>
+    <div class="qty">
+      <button type="button" aria-label="Fewer" (click)="step(-1)">−</button>
+      <b>{{ quantity() }}</b>
+      <button type="button" aria-label="More" (click)="step(1)">+</button>
+    </div>
+    <h2>6. Message (optional)</h2>
+    <textarea #noteBox rows="3" maxlength="200" aria-label="Message" (input)="note.set(noteBox.value)"></textarea>
+  </div>
+
+  <aside class="preview">
+    <h3>{{ type().name }}</h3>
+    <div class="bar-art" [style.background]="base().color" [style.grid-template-columns]="'repeat(' + shape().cols + ', 44px)'">
+      @for (x of squares(); track $index) {
+        <i><em [style.background]="filling().color"></em></i>
+      }
+    </div>
+    <div class="wrap">
+      @if (logoMissing()) {
+        <strong>Delight Muse</strong>
+      } @else {
+        <img src="/assets/images/delightmuse-logo.svg" alt="Delight Muse" (error)="logoMissing.set(true)">
+      }
+    </div>
+    <p>{{ base().name }} · {{ filling().name }} · {{ shape().name }} · Qty {{ quantity() }}</p>
+    <a class="send" [href]="enquiryUrl()" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+  </aside>
+  </div>
+</section>

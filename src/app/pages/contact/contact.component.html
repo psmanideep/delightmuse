@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="head">
+    <h1>Let’s talk chocolate</h1>
+    <p>Orders, custom gifting or bulk enquiries: we’d love to hear from you.</p>
+  </div>
+
+  <div class="quick">
+    <a [href]="whatsapp" target="_blank" rel="noopener"><b>WhatsApp</b>Chat with us</a>
+    <a href="tel:{{ config.phoneLink }}"><b>Call</b>{{ config.phone }}</a>
+    <a href="mailto:{{ config.email }}"><b>Email</b>{{ config.email }}</a>
+  </div>
+
+  <div class="layout">
+    <form [formGroup]="form" (ngSubmit)="send()" novalidate>
+      <h2>Send a message</h2>
+      @for (f of fields; track f.key) {
+      <label [for]="f.key">{{ f.label }}</label>
+      @if (f.type === 'textarea') {
+      <textarea rows="5" [id]="f.key" [formControlName]="f.key"></textarea>
+      } @else {
+      <input [type]="f.type" [id]="f.key" [formControlName]="f.key" [autocomplete]="f.auto">
+      }
+      @if (form.controls[f.key].touched && form.controls[f.key].invalid) {
+      <small role="alert">{{ f.error }}</small>
+      }
+      }
+      <button type="submit" [disabled]="sending()">{{ sending() ? 'Sending…' : 'Send message' }}</button>
+      <p role="status">{{ status() }}</p>
+    </form>
+
+    <div class="visit">
+      <h2>Visit us</h2>
+      <address>{{ config.address }}</address>
+      <iframe [src]="mapUrl" title="Our location on Google Maps" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a [href]="directions" target="_blank" rel="noopener">Get directions ↗</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+<section class="section about">
+  <div class="section-head">
+    <h1>The Signature Box</h1>
+    <p>A box of chocolates made your way. Choose 4, 6, 9 or 12 pieces, mix the flavours and shapes you love, and we'll pack them ready to gift.</p>
+  </div>
+
+  <h2>Six flavours</h2>
+  <ul class="showcase">
+    @for (f of flavours; track f.name) {
+      <li><span class="swatch" [style.background]="f.color"></span><b>{{ f.name }}</b><small>{{ f.about }}</small></li>
+    }
+  </ul>
+
+  <h2>Five shapes</h2>
+  <ul class="showcase">
+    @for (s of shapes; track s.name) {
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path [attr.d]="s.path" /></svg><b>{{ s.name }}</b></li>
+    }
+  </ul>
+
+  <a class="btn" routerLink="/signature-box" fragment="signature">Customise your box</a>
+</section>
+
+<section id="signature" class="section">
+  <div class="builder">
+  <div class="steps-col">
+    <h2>1. Box size</h2>
+    <div class="grid">
+      @for (q of quantities; track q) {
+        <button type="button" [class.on]="quantity() === q" [attr.aria-pressed]="quantity() === q" (click)="quantity.set(q)"><b>{{ q }}</b> pieces</button>
+      }
+    </div>
+
+    <h2>2. Style</h2>
+    <div class="grid wide">
+      @for (m of modes; track m.id) {
+        <button type="button" [class.on]="mode() === m.id" [attr.aria-pressed]="mode() === m.id" (click)="setMode(m.id)"><b>{{ m.label }}</b><small>{{ m.hint }}</small></button>
+      }
+    </div>
+
+    <h2>3. Flavours</h2>
+    <div class="grid">
+      @for (f of flavours; track f.name) {
+        <button type="button" [class.on]="selectedFlavours().includes(f.name)" [attr.aria-pressed]="selectedFlavours().includes(f.name)" (click)="toggle('flavours', f.name)">
+          <span class="swatch" [style.background]="f.color"></span>{{ f.name }}
+        </button>
+      }
+    </div>
+
+    <h2>4. Shapes</h2>
+    <div class="grid">
+      @for (s of shapes; track s.name) {
+        <button type="button" [class.on]="selectedShapes().includes(s.name)" [attr.aria-pressed]="selectedShapes().includes(s.name)" (click)="toggle('shapes', s.name)">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path [attr.d]="s.path" /></svg>{{ s.name }}
+        </button>
+      }
+    </div>
+
+    <h2>5. Message (optional)</h2>
+    <textarea #noteBox rows="3" maxlength="200" aria-label="Message" placeholder="Occasion, gift note, delivery date" (input)="note.set(noteBox.value)"></textarea>
+  </div>
+
+  <aside class="preview">
+    <h3>Your box of {{ quantity() }}</h3>
+    <div class="package">
+      <div class="lid">
+        <div class="label">
+          @if (logoMissing()) {
+            <strong>Delight Muse</strong>
+          } @else {
+            <img src="/assets/images/delightmuse-logo.svg" alt="Delight Muse" (error)="logoMissing.set(true)">
+          }
+        </div>
+      </div>
+    <div class="box" [style.grid-template-columns]="'repeat(' + columns() + ', 1fr)'">
+      @for (p of pieces(); track $index) {
+        <svg class="piece" viewBox="0 0 100 100" role="img" [attr.aria-label]="p.flavour + ' ' + p.shape">
+          <path [attr.d]="p.path" [attr.fill]="p.color" stroke="#d9b27c" stroke-width="2" />
+          <path d="M32 42 Q42 34 50 42 T68 42" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      }
+    </div>
+    </div>
+    <dl>
+      <dt>Style</dt><dd>{{ modeLabel() }}</dd>
+      <dt>Flavours</dt><dd>{{ selectedFlavours().join(', ') }}</dd>
+      <dt>Shapes</dt><dd>{{ selectedShapes().join(', ') }}</dd>
+    </dl>
+    <a class="send" [href]="enquiryUrl()" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+  </aside>
+  </div>
+</section>

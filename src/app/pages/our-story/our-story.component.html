@@ -1,0 +1,51 @@
+<section class="band">
+  <small>Our story</small>
+  <h1>Make every moment <em>sweeter.</em></h1>
+  <p>Thoughtful chocolate gifting for life’s sweetest moments. Crafted to delight, presented to be remembered.</p>
+</section>
+
+<section class="split">
+  <img src="{{IMG}}1549007994-cb92caebd54b{{Q}}" alt="Handcrafted chocolate truffles">
+  <div>
+    <small>The art of thoughtful gifting</small>
+    <h2>Something worth remembering</h2>
+    <p>Beautifully crafted chocolates, made personal. From little surprises to grand celebrations, we help you give
+      something worth remembering.</p>
+    <p>Signature assortments and thoughtful gifts turn ordinary days into delicious memories.</p>
+  </div>
+</section>
+
+<section class="values">
+  <h2>What we care about</h2>
+  <ul>
+    @for (v of values; track v.title) {
+    <li>
+      <h3>{{ v.title }}</h3>
+      <p>{{ v.text }}</p>
+    </li>
+    }
+  </ul>
+</section>
+
+<section class="split">
+  <div>
+    <small>Your message. Our chocolate.</small>
+    <h2>A gift that’s uniquely yours</h2>
+    <p>Turn a favourite photo, a heartfelt note or your company logo into a gift they’ll never forget.</p>
+    <ol>
+      @for (s of steps; track s) {
+      <li>{{ s }}</li>
+      }
+    </ol>
+  </div>
+  <img src="{{IMG}}1511381939415-e44015466834{{Q}}" alt="Chocolate gift selection">
+</section>
+
+<section class="band">
+  <h2>Celebrate beautifully</h2>
+  <p>Birthdays, weddings, anniversaries and return gifts: there’s a little chocolate magic for every moment.</p>
+  <div class="actions">
+    <a routerLink="/signature-box">Design your signature box</a>
+    <app-order-banner mode="button" item="a chocolate gift" />
+  </div>
+</section>
