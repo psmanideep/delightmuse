@@ -9,7 +9,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/delight-muse",
+            "outputPath": "dist/delightmuse",
             "browser": "src/main.ts",
             "index": "src/index.html",
             "polyfills": [
