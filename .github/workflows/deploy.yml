@@ -20,7 +20,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx ng build --base-href /REPO_NAME/
+      - run: npx ng build --base-href /delightmuse/
       - run: cp dist/delightmuse/browser/index.html dist/delightmuse/browser/404.html
       - uses: actions/upload-pages-artifact@v4
         with:
