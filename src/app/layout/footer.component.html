@@ -9,11 +9,9 @@
             <a (click)="navigateToSection('collections')" [class.active]="activeSection() === 'collections'">
                 Collections
             </a>
-
             <a (click)="navigateToSection('occasions')" [class.active]="activeSection() === 'occasions'">
                 Shop by occasion
             </a>
-
             <a (click)="navigateToSection('personalize')" [class.active]="activeSection() === 'personalize'">
                 Personalize
             </a>
@@ -29,8 +27,8 @@
         <div>
             <h4>Let's talk gifting</h4>
             <p>For custom orders, celebrations and bulk enquiries.</p>
-            <a href="mailto:hello&#64;delightmuse.in">{{config.email}}</a>
-            <a href="https://wa.me/{{config.phoneLink}}" target="_blank" rel="noreferrer">WhatsApp: {{config.phone}}</a>
+            <a href="mailto:{{config.email}}">{{config.email}}</a>
+            <a href="https://wa.me/{{config.whatsAppNumberLink}}" target="_blank" rel="noreferrer">WhatsApp: {{config.whatsAppNumber}}</a>
             <a>India · Shipping pan-India</a>
         </div>
     </div>

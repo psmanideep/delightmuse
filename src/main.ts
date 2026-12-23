@@ -7,6 +7,7 @@ import { SignatureBoxComponent } from './app/pages/signature-box/signature-box.c
 import { ChocolateBarsComponent } from './app/pages/chocolate-bars/chocolate-bars.component';
 import { ContactComponent } from './app/pages/contact/contact.component';
 import { OurStoryComponent } from './app/pages/our-story/our-story.comonent';
+import { InfoPageComponent } from './app/shared/info-page.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent, title: 'Delightmuse | Make Every Moment Sweeter' },
@@ -17,6 +18,9 @@ const routes: Routes = [
   { path: 'our-story', component: OurStoryComponent, title: 'Delightmuse | Our Story' },
   { path: 'signature-box', component: SignatureBoxComponent, title: 'Delightmuse | Signature Box' },
   { path: 'chocolate-bars', component: ChocolateBarsComponent, title: 'Delightmuse | Chocolate Bars' },
+  { path: 'shipping-and-delivery', component: InfoPageComponent, data: { page: 'shipping' } },
+  { path: 'faqs', component: InfoPageComponent, data: { page: 'faqs' } },
+  { path: 'privacy-policy', component: InfoPageComponent, data: { page: 'privacy' } },
   { path: '**', redirectTo: '' },
 ];
 

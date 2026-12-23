@@ -1,6 +1,7 @@
 import { Component, signal, computed, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { whatsappUrl } from '../../shared/whatsapp';
+import { whatsappUrl } from '../../shared/whatsapp.component';
+import { OrderBannerComponent } from '../../shared/order-banner.component';
 
 type Mode = 'mixed' | 'same' | 'different';
 type Group = 'flavours' | 'shapes';
@@ -23,7 +24,7 @@ const SHAPES = [
 
 @Component({
   selector: 'app-signature-box',
-  imports: [RouterLink],
+  imports: [RouterLink, OrderBannerComponent],
   templateUrl: './signature-box.component.html',
   styleUrl: './signature-box.component.css',
 })

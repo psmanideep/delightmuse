@@ -45,7 +45,7 @@ const PERKS = ['🍫 New collections', '🎁 Gifting ideas', '✨ Festive remind
     form { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem; background: #fbf6ef; border-radius: 16px; }
     input { flex: 1 1 200px; font: inherit; border: 0; background: transparent; padding: .8rem; color: #3b2016; outline: none; }
     button { flex: 1 0 auto; font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: .8rem 1.4rem;
-      background: #b98a45; color: #2a160e; cursor: pointer; transition: transform .25s, background .25s; }
+      background: #b98a45; color: #ffffff; cursor: pointer; transition: transform .25s, background .25s; }
     button:hover { background: #d9b27c; transform: translateY(-2px); }
     .note { font-size: .85rem; opacity: .75; }
     .done { font-size: 1.3rem; text-align: center; }

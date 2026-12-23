@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { OrderBannerComponent } from './orderbanner';
+import { OrderBannerComponent } from './order-banner.component';
 
 const PATH = 'assets/images/occassions/';
 

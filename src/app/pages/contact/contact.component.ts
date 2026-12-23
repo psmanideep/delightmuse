@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
-import { whatsappUrl } from '../../shared/whatsapp';
+import { whatsappUrl } from '../../shared/whatsapp.component';
 import { config } from '../../config';
 
 @Component({

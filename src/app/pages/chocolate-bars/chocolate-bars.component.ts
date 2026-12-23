@@ -1,6 +1,6 @@
 import { Component, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { whatsappUrl } from '../../shared/whatsapp';
+import { whatsappUrl } from '../../shared/whatsapp.component';
 
 // ─── Constants (sample options: confirm with the business)
 const IMG = 'https://images.unsplash.com/photo-';

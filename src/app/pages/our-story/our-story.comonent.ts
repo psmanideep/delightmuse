@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OrderBannerComponent } from '../../shared/orderbanner';
+import { OrderBannerComponent } from '../../shared/order-banner.component';
 
 const VALUES = [
   { title: 'Thoughtfully made', text: 'Every box is crafted with care.' },
