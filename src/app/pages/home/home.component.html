@@ -1,83 +1,12 @@
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow">The art of thoughtful gifting</div>
-    <h1>Make every<br>moment <em>sweeter.</em></h1>
-    <p>Beautifully crafted chocolates, made personal. From little surprises to grand celebrations, give them
-      something worth remembering.</p><a class="btn" routerLink="/" fragment="collections">Discover our collection
-      <span>↗</span></a>
-  </div>
-  <div class="hero-image"><img src="assets/images/bannerImage.jpeg" alt="Assorted luxury chocolates">
-    <div class="hero-note">A sweeter kind of unforgettable.</div>
-  </div>
-</section>
-
+<app-hero></app-hero>
 <app-trust></app-trust>
-
-<section class="section" id="collections">
-  <div class="section-head">
-    <div class="eyebrow">A little something for everyone</div>
-    <h2>Our most-loved creations</h2>
-    <p>Discover signature assortments and thoughtful gifts, created to turn ordinary days into delicious memories.
-    </p>
-  </div>
-  <div class="product-grid">
-    <article class="product-card">
-      <a routerLink="/signature-box" [state]="{ piece: 4 }">
-        <div class="product-image"><img
-            src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80"
-            alt="Assorted chocolate box"><span class="tag">Bestseller</span></div>
-        <div class="product-info">
-          <h3>The Signature Box</h3>
-          <p>4-piece and 6-piece options available.</p>
-        </div>
-      </a>
-      <app-order-banner item="The Signature Box" />
-    </article>
-    <article class="product-card">
-      <a routerLink="/signature-box" [state]="{ piece: 9 }">
-        <div class="product-image"><img
-            src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80"
-            alt="12-piece assorted chocolate collection"><span class="tag">New arrival</span>
-        </div>
-        <div class="product-info">
-          <h3>The Signature Box</h3>
-          <p>9-piece and 12-piece assorted chocolate collection</p>
-        </div>
-      </a>
-    </article>
-    <article class="product-card">
-      <a routerLink="/chocolate-bars" [state]="{type: 'Munafa Bars'}">
-        <div class="product-image"><img
-            src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80"
-            alt="Munafa Chocolate Bar"><span class="tag">For the connoisseur</span></div>
-        <div class="product-info">
-          <h3>Munafa Chocolate Bar</h3>
-          <p>A signature indulgence made to bring a little extra happiness to every moment.</p>
-        </div>
-      </a>
-    </article>
-    <article class="product-card">
-      <a routerLink="/chocolate-bars" [state]="{type: 'Classic Bars'}">
-        <div class="product-image"><img
-            src="https://images.unsplash.com/photo-1582176604856-e824b4736522?auto=format&fit=crop&w=800&q=80"
-            alt="Chocolate gift hamper"><span class="tag">Made for two</span></div>
-        <div class="product-info">
-          <h3>Classic Chocolate Bar</h3>
-          <p>A classic chocolate bar for sharing and enjoying together.</p>
-        </div>
-      </a>
-    </article>
-  </div>
-</section>
-
-<section id="occasions">
-  <app-occasions></app-occasions>
-</section>
+<app-collections id="collections"></app-collections>
+<app-occasions id="occasions"></app-occasions>
 
 <section class="section custom" id="personalize">
   <div class="custom-inner">
     <div class="custom-visual"><img
-        src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1100&q=85"
+        src="assets/images/personalize.jpg"
         alt="Personalized chocolate gift box">
       <div class="custom-stamp">Made just<br>for you</div>
     </div>
@@ -96,16 +25,15 @@
   </div>
 </section>
 
-<section class="section testimonial">
+<!-- <section class="section testimonial">
   <div class="eyebrow">Kind words, sweet memories</div>
   <div class="stars">★★★★★</div>
   <div class="quote">“The presentation was beautiful, the chocolates were delicious, and the personal touch made the
     gift feel truly special.”</div>
   <div class="author">A note from a happy customer</div>
-</section>
+</section> -->
 
-<!-- <app-testimonials></app-testimonials> -->
-
+<app-testimonials></app-testimonials>
 <app-newsletter></app-newsletter>
 
 <div class="toast" role="status" [class.show]="toast()">{{ toast() }}</div>

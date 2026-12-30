@@ -3,10 +3,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { whatsappUrl } from '../../shared/whatsapp.component';
 import { config } from '../../config';
-
+import { SocialLinksComponent } from '../../shared/social-links.component';
 @Component({
     selector: 'app-contact',
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, SocialLinksComponent],
     templateUrl: './contact.component.html',
     styleUrls: ['./contact.component.css'],
 })
@@ -16,10 +16,10 @@ export class ContactComponent {
 
     readonly whatsapp = whatsappUrl('Hi Delightmuse, I have a question.');
     readonly mapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        `https://www.google.com/maps?q=${encodeURIComponent(config.mapQuery)}&output=embed`,
+        config.mapUrl
     );
-    readonly directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(config.mapQuery)}`;
 
+    readonly directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(config.mapQuery)}`;
     // ─── Form
     readonly form = inject(FormBuilder).nonNullable.group({
         name: ['', Validators.required],

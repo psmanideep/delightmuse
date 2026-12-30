@@ -1,13 +1,10 @@
 import { Component, signal } from '@angular/core';
+import { config } from '../config';
 
-// ─── Constants
-const EMAIL = 'hello@delightmuse.in';
-const FORM_ENDPOINT = ''; // newsletter service URL; empty opens the visitor's email app
 const PERKS = ['🍫 New collections', '🎁 Gifting ideas', '✨ Festive reminders'];
 
 @Component({
     selector: 'app-newsletter',
-    // ─── Template
     template: `
     <section class="card">
       <div>
@@ -34,7 +31,6 @@ const PERKS = ['🍫 New collections', '🎁 Gifting ideas', '✨ Festive remind
       </div>
     </section>
   `,
-    // ─── Styles
     styles: `
     .card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center; padding: 75px 7%;
      background: #f4eee5 }
@@ -58,21 +54,20 @@ export class NewsletterComponent {
     readonly done = signal('');
     readonly error = signal('');
 
-    // ─── Actions
     async signUp(event: Event, input: HTMLInputElement): Promise<void> {
         event.preventDefault();
         const email = input.value;
         this.error.set('');
 
-        if (!FORM_ENDPOINT) {
-            location.href = `mailto:${EMAIL}?subject=Newsletter signup&body=${encodeURIComponent('Please add ' + email + ' to your list.')}`;
+        if (!config.formEndpoint) {
+            location.href = `mailto:${config.email}?subject=Newsletter signup&body=${encodeURIComponent('Please add ' + email + ' to your list.')}`;
             this.done.set('Almost there: press send in your email app to join.');
             return;
         }
 
         this.sending.set(true);
         try {
-            const res = await fetch(FORM_ENDPOINT, {
+            const res = await fetch(config.formEndpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({ email }),

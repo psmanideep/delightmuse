@@ -4,8 +4,8 @@ import { provideRouter, Routes, withInMemoryScrolling, withRouterConfig } from '
 import { AppComponent } from './app/app.component';
 import { HomeComponent } from './app/pages/home/home.component';
 import { SignatureBoxComponent } from './app/pages/signature-box/signature-box.component';
-import { ChocolateBarsComponent } from './app/pages/chocolate-bars/chocolate-bars.component';
 import { ContactComponent } from './app/pages/contact/contact.component';
+import { ChocolateBarsComponent } from './app/pages/chocolate-bars/chocolate-bars.component'; 
 import { OurStoryComponent } from './app/pages/our-story/our-story.comonent';
 import { InfoPageComponent } from './app/shared/info-page.component';
 

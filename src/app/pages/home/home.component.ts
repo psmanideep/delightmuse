@@ -1,13 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { OrderBannerComponent } from '../../shared/order-banner.component';
 import { OccasionsComponent } from '../../shared/occassions.component';
 import { NewsletterComponent } from '../../shared/newsletter.component';
 import { TrustComponent } from '../../shared/trust.component';
+import { CollectionsComponent } from '../../shared/collections.component';
+import { HeroComponent } from '../../shared/hero.component';
+import { TestimonialsComponent } from '../../shared/testimonials.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, OccasionsComponent, TrustComponent, OrderBannerComponent, NewsletterComponent],
+  imports: [
+    OccasionsComponent, TrustComponent, OrderBannerComponent, 
+    NewsletterComponent, CollectionsComponent, HeroComponent, TestimonialsComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {

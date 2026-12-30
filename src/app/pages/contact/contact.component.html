@@ -1,39 +1,57 @@
-<section class="section">
-  <div class="head">
-    <h1>Let’s talk chocolate</h1>
-    <p>Orders, custom gifting or bulk enquiries: we’d love to hear from you.</p>
-  </div>
+ <section class="hero-band">
+      <div>
+        <small>Say hello</small>
+        <h1>Let’s talk <em>chocolate.</em></h1>
+        <p>Orders, custom gifting or bulk enquiries: we’d love to hear from you.</p>
+        <app-social-links />
+      </div>
+      <svg viewBox="0 0 320 240" aria-hidden="true">
+        <circle cx="165" cy="120" r="112" fill="#f3dfc0" />
+        <g class="float">
+          <rect x="85" y="35" width="150" height="120" rx="10" fill="#fff" />
+          <path d="M107 62h106M107 80h80" stroke="#d9c6a8" stroke-width="6" stroke-linecap="round" />
+          <path d="M160 128c-30-18-20-42 0-28 20-14 30 10 0 28Z" fill="#a83250" />
+        </g>
+        <path d="M60 110l100 70 100-70v95a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10Z" fill="#6b3f27" />
+        <path d="M60 215l100-60 100 60Z" fill="#8a5a36" />
+        <rect x="28" y="170" width="44" height="44" rx="10" fill="#3b2016" />
+        <path d="M36 184q8-8 14 0t14 0" fill="none" stroke="#d9b27c" stroke-width="4" />
+        <circle cx="276" cy="66" r="24" fill="#8a5a36" />
+        <circle cx="268" cy="58" r="5" fill="#d9b27c" />
+      </svg>
+    </section>
 
-  <div class="quick">
-    <a [href]="whatsapp" target="_blank" rel="noopener"><b>WhatsApp</b>Chat with us</a>
-    <a href="tel:{{ config.contactNumber }}"><b>Call</b>{{ config.contactNumber }}</a>
-    <a href="mailto:{{ config.email }}"><b>Email</b>{{ config.email }}</a>
-  </div>
+    <section class="body">
+      <div class="quick">
+        <a [href]="whatsapp" target="_blank" rel="noopener"><span aria-hidden="true">💬</span><b>WhatsApp</b>Quickest way to order</a>
+        <a href="tel:{{ config.contactNumber }}"><span aria-hidden="true">📞</span><b>Call us</b>{{ config.contactNumber }}</a>
+        <a href="mailto:{{ config.email }}"><span aria-hidden="true">✉️</span><b>Email</b>{{ config.email }}</a>
+        <a [href]="directions" target="_blank" rel="noopener"><span aria-hidden="true">📍</span><b>Visit</b>Get directions</a>
+      </div>
 
-  <div class="layout">
-    <form [formGroup]="form" (ngSubmit)="send()" novalidate>
-      <h2>Send a message</h2>
-      @for (f of fields; track f.key) {
-      <label [for]="f.key">{{ f.label }}</label>
-      @if (f.type === 'textarea') {
-      <textarea rows="5" [id]="f.key" [formControlName]="f.key"></textarea>
-      } @else {
-      <input [type]="f.type" [id]="f.key" [formControlName]="f.key" [autocomplete]="f.auto">
-      }
-      @if (form.controls[f.key].touched && form.controls[f.key].invalid) {
-      <small role="alert">{{ f.error }}</small>
-      }
-      }
-      <button type="submit" [disabled]="sending()">{{ sending() ? 'Sending…' : 'Send message' }}</button>
-      <p role="status">{{ status() }}</p>
-    </form>
+      <div class="layout">
+        <form [formGroup]="form" (ngSubmit)="send()" novalidate>
+          <h2>Write us a sweet note</h2>
+          @for (f of fields; track f.key) {
+            <div class="field" [class.wide]="f.type === 'textarea'">
+              <label [for]="f.key">{{ f.label }}</label>
+              @if (f.type === 'textarea') {
+                <textarea rows="4" [id]="f.key" [formControlName]="f.key"></textarea>
+              } @else {
+                <input [type]="f.type" [id]="f.key" [formControlName]="f.key" [autocomplete]="f.auto">
+              }
+              @if (form.controls[f.key].touched && form.controls[f.key].invalid) {
+                <em role="alert">{{ f.error }}</em>
+              }
+            </div>
+          }
+          <button type="submit" class="wide" [disabled]="sending()">{{ sending() ? 'Sending…' : 'Send note 💌' }}</button>
+          <p class="wide" role="status">{{ status() }}</p>
+        </form>
 
-    <div class="visit">
-      <h2>Visit us</h2>
-      <address>{{ config.address }}</address>
-      <iframe [src]="mapUrl" title="Our location on Google Maps" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <a [href]="directions" target="_blank" rel="noopener">Get directions ↗</a>
-    </div>
-  </div>
-</section>
+        <div class="visit">
+          <iframe [src]="mapUrl" title="Our location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <address>📍 {{ config.mapQuery }}</address>
+        </div>
+      </div>
+    </section>

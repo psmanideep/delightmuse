@@ -1,32 +1,18 @@
-import { Component, signal, computed, model } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { whatsappUrl } from '../../shared/whatsapp.component';
-import { OrderBannerComponent } from '../../shared/order-banner.component';
+import { FLAVOURS, BOX_SHAPES as SHAPES } from '../../data/products.data';
 
+// ─── Constants
 type Mode = 'mixed' | 'same' | 'different';
 type Group = 'flavours' | 'shapes';
 
-const FLAVOURS = [
-  { name: 'Dark Chocolate', about: 'Deep, rich cocoa', color: '#3b2016' },
-  { name: 'Milk Chocolate', about: 'Smooth and creamy', color: '#8a5a36' },
-  { name: 'White Chocolate', about: 'Sweet and buttery', color: '#f1e2c2' },
-  { name: 'Hazelnut', about: 'Nutty and mellow', color: '#a8713f' },
-  { name: 'Caramel', about: 'Golden and buttery-sweet', color: '#c98a2e' },
-  { name: 'Raspberry', about: 'Fruity with a tart edge', color: '#a83250' },
-];
-const SHAPES = [
-  { name: 'Heart', path: 'M50 88 C10 62 4 40 14 24 C24 8 44 12 50 28 C56 12 76 8 86 24 C96 40 90 62 50 88Z' },
-  { name: 'Round', path: 'M50 8 A42 42 0 1 1 49.9 8Z' },
-  { name: 'Square', path: 'M20 10 H80 Q90 10 90 20 V80 Q90 90 80 90 H20 Q10 90 10 80 V20 Q10 10 20 10Z' },
-  { name: 'Diamond', path: 'M50 5 L93 50 L50 95 L7 50Z' },
-  { name: 'Dome', path: 'M8 74 C8 14 92 14 92 74 Q92 82 84 82 H16 Q8 82 8 74Z' },
-];
 
 @Component({
   selector: 'app-signature-box',
-  imports: [RouterLink, OrderBannerComponent],
+  imports: [RouterLink],
   templateUrl: './signature-box.component.html',
-  styleUrl: './signature-box.component.css',
+  styleUrls: ['../../shared/builder.css'],
 })
 export class SignatureBoxComponent {
   readonly quantities = [4, 6, 9, 12];
@@ -39,7 +25,7 @@ export class SignatureBoxComponent {
   readonly shapes = SHAPES;
 
   // ─── State
-  readonly quantity = signal(history.state.piece || 6);
+  readonly quantity = signal<number>(history.state?.piece ?? 6);
   readonly mode = signal<Mode>('mixed');
   readonly selectedFlavours = signal(['Dark Chocolate', 'Milk Chocolate']);
   readonly selectedShapes = signal(['Heart', 'Round']);
@@ -47,7 +33,7 @@ export class SignatureBoxComponent {
   readonly logoMissing = signal(false);
 
   // ─── Derived
-  readonly columns = computed(() => (this.quantity() === 4 ? 4 : this.quantity() === 12 ? 4 : 3));
+  readonly columns = computed(() => (this.quantity() === 4 ? 2 : this.quantity() === 12 ? 4 : 3));
   readonly modeLabel = computed(() => {
     const m = this.modes.find(x => x.id === this.mode())!;
     return `${m.label} (${m.hint.toLowerCase()})`;
@@ -74,6 +60,12 @@ export class SignatureBoxComponent {
     return whatsappUrl(lines.join('\n'));
   });
 
+  readonly breakdown = computed(() => {
+    const count = new Map<string, number>();
+    for (const p of this.pieces()) count.set(p.flavour, (count.get(p.flavour) ?? 0) + 1);
+    return [...count].map(([name, n]) => `${n} × ${name}`).join(' · ');
+  });
+
   // ─── Actions
   setMode(mode: Mode): void {
     this.mode.set(mode);
@@ -91,3 +83,5 @@ export class SignatureBoxComponent {
     });
   }
 }
+
+
