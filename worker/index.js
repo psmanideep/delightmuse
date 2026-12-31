@@ -27,7 +27,7 @@ async function contact(request, env) {
 
   const name = clean(body.name, 100).replace(/[\r\n]+/g, ' ');
   const email = clean(body.email, 150);
-  const phone = clean(body.phone, 20);
+  const phone = clean(body.phone, 10);
   const message = clean(body.message, 3000);
   if (!name || !message || !EMAIL_PATTERN.test(email)) {
     return json({ error: 'Please enter your name, a valid email and a message.' }, 400);
@@ -35,7 +35,7 @@ async function contact(request, env) {
 
   try {
     await env.EMAIL.send({
-      from: { email: env.MAIL_FROM, name: 'Delight Muse Website' },
+      from: { email: env.MAIL_FROM, name: 'DelightMuse' },
       to: env.MAIL_TO,
       replyTo: email,
       subject: `Website enquiry from ${name}`,
